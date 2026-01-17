@@ -1,5 +1,8 @@
 /* *****   ROCK-PAPER-SCISSORS GAME  ******
-The game will be played against the computer */
+The game will be played against the computer 
+
+There will be 5 rounds
+********************************************/
 
 let humanScore = 0;
 let computerScore = 0;
@@ -11,14 +14,14 @@ playGame();
 
 //Create a function to play the game 5 times
 function playGame() {
-    
+    //Loop to play 5 rounds
     for (let i = 0; i < 5; i++) {
         humanSelection = getHumanChoice();
         computerSelection = getComputerChoice();
 
         playRound(humanSelection, computerSelection);
     }
-
+    //Display the winner after 5 rounds
     if (humanScore > computerScore) {
         alert("You won the game!")
         return;
@@ -51,22 +54,32 @@ function playRound(humanChoice, computerChoice) {
             humanScore += 1;
             return;
         }
-    } else if (humanChoice.toLowerCase() == "paper") {
+    } 
+    // When human picks PAPER
+    else if (humanChoice.toLowerCase() == "paper") {
+        // if computer picks SCISSORS, human loses
         if (computerChoice == "scissors") {
             console.log("You lose! Scissors beats Paper");
             computerScore += 1;
             return;
-        } else if (computerChoice == "rock") {
+        } 
+        // if computer picks ROCK, human wins
+        else if (computerChoice == "rock") {
             console.log("You win! Paper beats Rock");
             humanScore += 1;
             return;
         }
-    } else if (humanChoice.toLowerCase() == "scissors") {
+    } 
+    // When human picks SCISSORS
+    else if (humanChoice.toLowerCase() == "scissors") {
+        // if computer picks ROCK, human loses
         if (computerChoice == "rock") {
             console.log("You lose! Rock beats Scissors");
             computerScore += 1;
             return;
-        } else if (computerChoice == "paper") {
+        } 
+        // if computer picks PAPER, human wins
+        else if (computerChoice == "paper") {
             console.log("You win! Scissors beats Paper");
             humanScore += 1;
             return;

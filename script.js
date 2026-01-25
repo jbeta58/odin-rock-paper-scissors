@@ -1,90 +1,89 @@
 /* *****   ROCK-PAPER-SCISSORS GAME  ******
 The game will be played against the computer 
-
-There will be 5 rounds
-********************************************/
+*/
 
 let humanScore = 0;
 let computerScore = 0;
 
-let humanSelection;
-let computerSelection;
+let humanChoice;
+let computerChoice;
 
-playGame();
+// Select all buttons
+let buttons = document.querySelectorAll("button");
 
-//Create a function to play the game 5 times
-function playGame() {
-    //Loop to play 5 rounds
-    for (let i = 0; i < 5; i++) {
-        humanSelection = getHumanChoice();
-        computerSelection = getComputerChoice();
+// Select results paragraph
+let results = document.querySelector("#results");
 
-        playRound(humanSelection, computerSelection);
-    }
-    //Display the winner after 5 rounds
-    if (humanScore > computerScore) {
-        alert("You won the game!")
-        return;
-    } else if (humanScore < computerScore) {
-        alert("You lost the game!")
-        return;
-    } else {
-        alert("It is a tie!")
-        return;
-    }
-}
+// Create event listener for buttons' click
+buttons.forEach(button => {
+    button.addEventListener("click", playRound);
+});
 
 // Create a function to play a game round
-function playRound(humanChoice, computerChoice) {
+function playRound(e) {
+    e.preventDefault();
+    
+    if (humanScore == 5 || computerScore == 5) {
+        document.querySelectorAll("#results p").forEach(p => p.remove());
+        humanScore = 0;
+        computerScore = 0;
+    }
+
+    humanChoice = e.target.textContent.toLowerCase();
+    computerChoice = getComputerChoice();
+
     // If both choices are the same, it's a tie
-    if (humanChoice.toLowerCase() == computerChoice) {
-        console.log("It's a tie");
-        return;
+    if (humanChoice == computerChoice) {
+        appendResult("It's a tie");
     // When human picks ROCK
-    } else if (humanChoice.toLowerCase() == "rock") {
+    } else if (humanChoice == "rock") {
         // if computer picks PAPER, human loses 
         if (computerChoice == "paper") {
-            console.log("You lose! Paper beats Rock");
+            appendResult("You lose! Paper beats Rock");
             computerScore += 1;
-            return;
         } 
         // if computer picks SCISSORS, human wins
         else if (computerChoice == "scissors") {
-            console.log("You win! Rock beats Scissors");
+            appendResult("You win! Rock beats Scissors");
             humanScore += 1;
-            return;
         }
     } 
     // When human picks PAPER
-    else if (humanChoice.toLowerCase() == "paper") {
+    else if (humanChoice == "paper") {
         // if computer picks SCISSORS, human loses
         if (computerChoice == "scissors") {
-            console.log("You lose! Scissors beats Paper");
+            appendResult("You lose! Scissors beats Paper");
             computerScore += 1;
-            return;
         } 
         // if computer picks ROCK, human wins
         else if (computerChoice == "rock") {
-            console.log("You win! Paper beats Rock");
+            appendResult("You win! Paper beats Rock");
             humanScore += 1;
-            return;
         }
     } 
     // When human picks SCISSORS
-    else if (humanChoice.toLowerCase() == "scissors") {
+    else if (humanChoice == "scissors") {
         // if computer picks ROCK, human loses
         if (computerChoice == "rock") {
-            console.log("You lose! Rock beats Scissors");
+            appendResult("You lose! Rock beats Scissors");
             computerScore += 1;
-            return;
         } 
         // if computer picks PAPER, human wins
         else if (computerChoice == "paper") {
-            console.log("You win! Scissors beats Paper");
+            appendResult("You win! Scissors beats Paper");
             humanScore += 1;
-            return;
         }
     }
+
+    console.log(humanScore);
+    console.log(computerScore);
+
+    if (humanScore == 5) {
+        appendResult("You win the Game!");
+    } else if (computerScore == 5) {
+        appendResult("You lose the Game!");
+    }
+    return;
 }
 
 // Create a function that returns computer's choice "rock", "paper" or "scissors"
@@ -99,7 +98,10 @@ function getComputerChoice() {
     }
 }
 
-// Create a function that takes the user choice and return it
-function getHumanChoice () {
-    return prompt("Enter yout choice (rock, paper or scissors)");
+// Create a function to append the result of the round or game
+function appendResult(result) {
+    let newResult = document.createElement("p");
+    newResult.textContent = result;
+    results.appendChild(newResult);
+    return;
 }
